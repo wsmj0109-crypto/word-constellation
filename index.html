@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="输入一段话，生成属于它的原创星图。纯本地运行。">
+  <title>字里星间 · 文字星空</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead"><a href="#main" class="brand"><span class="brand-mark">✳</span><span>字里星间<small> WORD CONSTELLATION</small></span></a><span class="masthead-note">AN EXPERIMENT IN WORDS &amp; STARS</span></header>
+    <main id="main">
+      <div class="intro"><p class="eyebrow">A LITTLE UNIVERSE OF YOUR OWN <span>✦</span> NO. 04</p><h1>把一句话，<br><em>写进星空里。</em></h1><p>每段文字，都能长出一片只属于它的星图。</p></div>
+      <div class="workspace">
+        <section class="controls" aria-labelledby="compose-title">
+          <div class="section-title"><span>01 / WRITE</span><span>✳</span></div>
+          <h2 id="compose-title">留下一句话</h2>
+          <p class="hint">可以是一句想记住的话，也可以是一个名字。</p>
+          <form id="star-form">
+            <label for="words">你的文字 <span>最多 120 个 Unicode 字符</span></label>
+            <textarea id="words" rows="4" spellcheck="false" aria-describedby="counter help">在自己的时间里，慢慢发光。</textarea>
+            <div class="field-meta"><span id="help">相同文字会生成相同星图</span><span id="counter" aria-live="polite">0 / 120</span></div>
+            <p id="message" role="status" aria-live="polite"></p>
+            <button class="primary" type="submit">生成星图 <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="divider"></div>
+          <p class="example-label">没有灵感？试试这些</p>
+          <div class="examples" aria-label="示例文字"><button type="button" data-example="今晚的风也有方向">今晚的风也有方向</button><button type="button" data-example="Hello, universe.">Hello, universe.</button><button type="button" data-example="慢慢来，一切都来得及">慢慢来，一切都来得及</button></div>
+          <div class="privacy"><span>✧</span><p><strong>只在此处发生。</strong><br>文字和图像只在当前浏览器处理，不收集、不上传；刷新后恢复默认。</p></div>
+        </section>
+        <section class="art-panel" aria-labelledby="art-title">
+          <div class="art-heading"><div><span>02 / YOUR SKY</span><h2 id="art-title">你的这片天空</h2></div><span class="art-number">✦　PERSONAL SKY</span></div>
+          <div class="canvas-frame"><canvas id="sky" width="1600" height="1000" role="img" aria-label="根据输入文字生成的抽象星图"></canvas><noscript>需要启用 JavaScript 才能生成星图。</noscript></div>
+          <div class="art-footer"><p><span class="dot"></span> ORIGINAL VISUAL · NOT A REAL STAR MAP<br><small>由文字生成的想象星图，并非真实天文数据。</small></p><button type="button" id="download" class="download">保存 PNG <span aria-hidden="true">↓</span></button></div>
+        </section>
+      </div>
+    </main>
+    <footer><span>MADE BY OPENAI CODEX</span><span>一片小小的、离线的宇宙 ✦</span></footer>
+  </div>
+</body>
+</html>
